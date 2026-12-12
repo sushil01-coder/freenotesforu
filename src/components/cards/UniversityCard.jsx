@@ -1,9 +1,10 @@
 import { Link } from 'react-router'
 import { ArrowUpRight, Landmark, MapPin } from 'lucide-react'
 import Card from '../common/Card'
+import SampleBadge from '../common/SampleBadge'
 
 /** A university in the directory. Counts are optional and only shown when supplied. */
-export default function UniversityCard({ to, name, shortName, location, programCount }) {
+export default function UniversityCard({ to, name, shortName, location, programCount, sample = false }) {
   return (
     <Card interactive className="flex h-full flex-col">
       <div className="flex items-start justify-between gap-3">
@@ -20,7 +21,10 @@ export default function UniversityCard({ to, name, shortName, location, programC
           {name}
         </Link>
       </h3>
-      {shortName && <p className="mt-1 text-sm font-semibold text-primary">{shortName}</p>}
+      <div className="mt-1 flex flex-wrap items-center gap-2">
+        {shortName && <p className="text-sm font-semibold text-primary">{shortName}</p>}
+        {sample && <SampleBadge />}
+      </div>
       <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-5 text-sm text-body">
         {location && (
           <span className="inline-flex items-center gap-1.5">

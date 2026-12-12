@@ -1,14 +1,6 @@
-import { FileText } from 'lucide-react'
-import PlaceholderPage from '../../components/common/PlaceholderPage'
+import { LIBRARIES } from '../../config/libraries'
+import LibraryPage from '../../features/resources/LibraryPage'
 
 export default function StudyNotes() {
-  return (
-    <PlaceholderPage
-      title="Study Notes"
-      description="The library of study notes."
-      phase={2}
-      icon={FileText}
-      contained
-    />
-  )
+  return <LibraryPage library={LIBRARIES.notes} />
 }

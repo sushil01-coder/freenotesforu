@@ -1,14 +1,6 @@
-import { ShieldCheck } from 'lucide-react'
-import PlaceholderPage from '../../components/common/PlaceholderPage'
+import { PRIVACY_POLICY } from '../../config/legal'
+import LegalPage from '../../features/legal/LegalPage'
 
 export default function PrivacyPolicy() {
-  return (
-    <PlaceholderPage
-      title="Privacy Policy"
-      description="How FreeNotesforU handles your information."
-      phase={2}
-      icon={ShieldCheck}
-      contained
-    />
-  )
+  return <LegalPage {...PRIVACY_POLICY} />
 }

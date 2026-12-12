@@ -13,9 +13,17 @@ import { cn } from '../../utils/cn'
  *     filters={[{ id: 'program', label: 'Program', placeholder: 'All programs', value, options }]}
  *     onChange={(id, value) => …}
  *     onClear={() => …}
+ *     columns={3}   // 2 to 5 columns on wide screens (default 4)
  *   />
  */
-export default function FilterBar({ filters, onChange, onClear, className }) {
+const COLUMNS = {
+  2: 'sm:grid-cols-2',
+  3: 'sm:grid-cols-2 lg:grid-cols-3',
+  4: 'sm:grid-cols-2 lg:grid-cols-4',
+  5: 'sm:grid-cols-2 lg:grid-cols-5',
+}
+
+export default function FilterBar({ filters, onChange, onClear, columns = 4, className }) {
   const panelId = useId()
   const [open, setOpen] = useState(false)
 
@@ -50,7 +58,8 @@ export default function FilterBar({ filters, onChange, onClear, className }) {
       <div
         id={panelId}
         className={cn(
-          'mt-3 grid gap-4 rounded-2xl border border-line bg-white p-4 shadow-card sm:grid-cols-2 md:mt-0 md:grid lg:grid-cols-4',
+          'mt-3 grid gap-4 rounded-2xl border border-line bg-white p-4 shadow-card md:mt-0 md:grid',
+          COLUMNS[columns] ?? COLUMNS[4],
           !open && 'hidden md:grid',
         )}
       >

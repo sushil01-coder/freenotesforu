@@ -1,14 +1,6 @@
-import { ScrollText } from 'lucide-react'
-import PlaceholderPage from '../../components/common/PlaceholderPage'
+import { TERMS_OF_USE } from '../../config/legal'
+import LegalPage from '../../features/legal/LegalPage'
 
 export default function TermsOfUse() {
-  return (
-    <PlaceholderPage
-      title="Terms of Use"
-      description="The rules for using FreeNotesforU."
-      phase={2}
-      icon={ScrollText}
-      contained
-    />
-  )
+  return <LegalPage {...TERMS_OF_USE} />
 }

@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { ArrowUpRight, BookOpen, Download, FileText, GraduationCap, Landmark } from 'lucide-react'
 import Badge from '../common/Badge'
 import Card from '../common/Card'
+import SampleBadge from '../common/SampleBadge'
 
 /**
  * One study resource in a list. It only displays what it is given — it never
@@ -20,6 +21,7 @@ export default function ResourceCard({
   examYear,
   publishedLabel,
   downloadUrl,
+  sample = false,
 }) {
   const meta = [
     { icon: Landmark, value: university },
@@ -37,6 +39,7 @@ export default function ResourceCard({
           <div className="mb-1.5 flex flex-wrap items-center gap-2">
             {category && <Badge tone="brand">{category}</Badge>}
             {examYear && <Badge tone="neutral">{examYear}</Badge>}
+            {sample && <SampleBadge />}
           </div>
           <h3 className="line-clamp-2 font-display text-base leading-snug font-semibold text-navy">
             <Link to={to} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">

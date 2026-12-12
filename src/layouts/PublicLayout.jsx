@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router'
 import PageLoader from '../components/common/PageLoader'
 import Footer from '../components/navigation/Footer'
 import Navbar from '../components/navigation/Navbar'
+import SampleDataBanner from '../components/common/SampleDataBanner'
 import ScrollProgress from '../components/navigation/ScrollProgress'
 
 /** Frame for every public page: navbar on top, footer at the bottom. */
@@ -18,6 +19,7 @@ export default function PublicLayout() {
         Skip to content
       </a>
       <ScrollProgress />
+      <SampleDataBanner />
       <Navbar />
       <main id="main-content" className="flex-1">
         <div key={pathname} className="animate-fade-in">

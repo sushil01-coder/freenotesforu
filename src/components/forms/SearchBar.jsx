@@ -6,18 +6,33 @@ import { cn } from '../../utils/cn'
  * Search box. It does not search by itself: it calls onSearch(query) when the
  * visitor presses Enter or the button, and the page decides what to do.
  * Use size="lg" for the big homepage version.
+ *
+ * With `searchOnClear`, the ✕ button also runs onSearch(''), so results are not left filtered by text that has
+ * just been erased (use it where the results sit under the box).
+ *
+ * Uncontrolled by default (`defaultValue`). Pass `value` + `onValueChange` to control it,
+ * for example so that the box follows the URL when filters are cleared.
  */
 export default function SearchBar({
   defaultValue = '',
+  value: controlledValue,
+  onValueChange,
   onSearch,
   placeholder = 'Search notes, questions, subjects…',
   size = 'md',
+  searchOnClear = false,
   autoFocus = false,
   label = 'Search resources',
   className,
 }) {
   const inputId = useId()
-  const [value, setValue] = useState(defaultValue)
+  const [innerValue, setInnerValue] = useState(defaultValue)
+  const controlled = controlledValue !== undefined
+  const value = controlled ? controlledValue : innerValue
+  const setValue = (next) => {
+    if (!controlled) setInnerValue(next)
+    onValueChange?.(next)
+  }
   const large = size === 'lg'
 
   function handleSubmit(event) {
@@ -60,7 +75,10 @@ export default function SearchBar({
       {value && (
         <button
           type="button"
-          onClick={() => setValue('')}
+          onClick={() => {
+            setValue('')
+            if (searchOnClear) onSearch?.('')
+          }}
           aria-label="Clear search"
           className="grid size-8 shrink-0 place-items-center rounded-lg text-muted transition hover:bg-brand-100 hover:text-primary"
         >

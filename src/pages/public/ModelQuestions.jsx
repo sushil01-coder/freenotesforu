@@ -1,14 +1,6 @@
-import { ClipboardList } from 'lucide-react'
-import PlaceholderPage from '../../components/common/PlaceholderPage'
+import { LIBRARIES } from '../../config/libraries'
+import LibraryPage from '../../features/resources/LibraryPage'
 
 export default function ModelQuestions() {
-  return (
-    <PlaceholderPage
-      title="Model Questions"
-      description="The library of model questions."
-      phase={2}
-      icon={ClipboardList}
-      contained
-    />
-  )
+  return <LibraryPage library={LIBRARIES['model-questions']} />
 }

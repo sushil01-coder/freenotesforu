@@ -1,14 +1,6 @@
-import { FileQuestion } from 'lucide-react'
-import PlaceholderPage from '../../components/common/PlaceholderPage'
+import { LIBRARIES } from '../../config/libraries'
+import LibraryPage from '../../features/resources/LibraryPage'
 
 export default function PreviousQuestions() {
-  return (
-    <PlaceholderPage
-      title="Previous Year Questions"
-      description="The library of previous-year examination questions."
-      phase={2}
-      icon={FileQuestion}
-      contained
-    />
-  )
+  return <LibraryPage library={LIBRARIES['previous-questions']} />
 }

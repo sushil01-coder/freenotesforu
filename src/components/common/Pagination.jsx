@@ -1,22 +1,6 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { buildPageList } from '../../utils/pagination'
 import { cn } from '../../utils/cn'
-
-/** Builds [1, '…', 4, 5, 6, '…', 20] style lists. */
-function buildPageList(page, totalPages, siblings) {
-  const wanted = new Set([1, totalPages, page])
-  for (let offset = 1; offset <= siblings; offset += 1) {
-    wanted.add(page - offset)
-    wanted.add(page + offset)
-  }
-  const sorted = [...wanted].filter((n) => n >= 1 && n <= totalPages).sort((a, b) => a - b)
-
-  const result = []
-  sorted.forEach((n, index) => {
-    if (index > 0 && n - sorted[index - 1] > 1) result.push(`gap-${n}`)
-    result.push(n)
-  })
-  return result
-}
 
 const pageButton =
   'grid size-10 place-items-center rounded-xl text-sm font-semibold transition disabled:pointer-events-none disabled:opacity-40'
