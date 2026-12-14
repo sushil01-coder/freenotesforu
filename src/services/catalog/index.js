@@ -1,7 +1,7 @@
 // The ONE place pages get their academic data and resources from.
 //
-// Pages import from here and nowhere else. In Phase 3 this file switches from the sample data to the real
-// Supabase database; no page needs to change, because the function names and the shapes they return stay the same.
+// Pages import from here and nowhere else. When real content can be entered (Phase 4 admin tools), this file switches from the sample data to the real
+// Supabase database; the Phase 3 migrations already exist. No page needs to change, because the function names and the shapes they return stay the same.
 import { createSampleProvider } from './sampleProvider.js'
 
 /** True while the site shows placeholder data. Drives the "Preview mode" banner and the "Sample" badges. */

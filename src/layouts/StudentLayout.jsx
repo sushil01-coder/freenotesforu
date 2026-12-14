@@ -7,7 +7,7 @@ export default function StudentLayout() {
     <DashboardShell
       area="Student"
       nav={studentNav}
-      notice="Foundation preview: sign-in and access control are added in Phase 3, so this area is not protected yet and shows no real data."
+      notice="Your account is working. The pages in this area are built step by step in later phases, so most of them are still placeholders."
     />
   )
 }

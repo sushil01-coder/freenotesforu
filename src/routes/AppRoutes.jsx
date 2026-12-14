@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router'
 import AdminLayout from '../layouts/AdminLayout'
 import AuthLayout from '../layouts/AuthLayout'
 import PublicLayout from '../layouts/PublicLayout'
+import { RequireAuth, RequireStaff } from '../features/auth/RouteGuards'
 import StudentLayout from '../layouts/StudentLayout'
 
 // Each page is loaded on demand ("code splitting"), so visitors only download
@@ -32,6 +33,7 @@ const TermsOfUse = lazy(() => import('../pages/public/TermsOfUse'))
 const Login = lazy(() => import('../pages/auth/Login'))
 const Register = lazy(() => import('../pages/auth/Register'))
 const ForgotPassword = lazy(() => import('../pages/auth/ForgotPassword'))
+const ResetPassword = lazy(() => import('../pages/auth/ResetPassword'))
 const StudentDashboard = lazy(() => import('../pages/student/StudentDashboard'))
 const UploadResource = lazy(() => import('../pages/student/UploadResource'))
 const MySubmissions = lazy(() => import('../pages/student/MySubmissions'))
@@ -71,9 +73,8 @@ const ComponentGallery = import.meta.env.DEV ? lazy(() => import('../pages/dev/C
 /**
  * Every route in the application.
  *
- * NOTE (Phase 1): /student and /admin are visible placeholders. Real sign-in and
- * role checks are added in Phase 3, and real authorization is enforced by the
- * database and backend, not by hiding links in the frontend.
+ * /student needs a signed-in account and /admin needs a moderator or owner. Those guards only decide what the
+ * interface shows. Real authorization is enforced by the database (Row Level Security), never by the frontend.
  */
 export default function AppRoutes() {
   return (
@@ -110,45 +111,50 @@ export default function AppRoutes() {
         <Route path="login" element={<Login />} />
         <Route path="register" element={<Register />} />
         <Route path="forgot-password" element={<ForgotPassword />} />
+        <Route path="reset-password" element={<ResetPassword />} />
       </Route>
 
-      {/* Student portal */}
-      <Route path="student" element={<StudentLayout />}>
-        <Route index element={<StudentDashboard />} />
-        <Route path="upload" element={<UploadResource />} />
-        <Route path="submissions" element={<MySubmissions />} />
-        <Route path="submissions/:submissionId" element={<SubmissionDetails />} />
-        <Route path="bookmarks" element={<MyBookmarks />} />
-        <Route path="reports" element={<MyReports />} />
-        <Route path="notifications" element={<Notifications />} />
-        <Route path="profile" element={<MyProfile />} />
-        <Route path="settings" element={<AccountSettings />} />
+      {/* Student portal: any signed-in account */}
+      <Route element={<RequireAuth />}>
+        <Route path="student" element={<StudentLayout />}>
+          <Route index element={<StudentDashboard />} />
+          <Route path="upload" element={<UploadResource />} />
+          <Route path="submissions" element={<MySubmissions />} />
+          <Route path="submissions/:submissionId" element={<SubmissionDetails />} />
+          <Route path="bookmarks" element={<MyBookmarks />} />
+          <Route path="reports" element={<MyReports />} />
+          <Route path="notifications" element={<Notifications />} />
+          <Route path="profile" element={<MyProfile />} />
+          <Route path="settings" element={<AccountSettings />} />
+        </Route>
       </Route>
 
-      {/* Admin portal */}
-      <Route path="admin" element={<AdminLayout />}>
-        <Route index element={<AdminDashboard />} />
-        <Route path="resources" element={<ResourceManagement />} />
-        <Route path="resources/new" element={<AddResource />} />
-        <Route path="resources/:resourceId/edit" element={<EditResource />} />
-        <Route path="resources/:resourceId" element={<ResourceDetails />} />
-        <Route path="submissions" element={<StudentSubmissions />} />
-        <Route path="submissions/:submissionId" element={<ModerationReview />} />
-        <Route path="universities" element={<UniversityManagement />} />
-        <Route path="faculties" element={<FacultyManagement />} />
-        <Route path="programs" element={<ProgramManagement />} />
-        <Route path="academic-periods" element={<AcademicPeriodManagement />} />
-        <Route path="subjects" element={<SubjectManagement />} />
-        <Route path="chapters" element={<ChapterManagement />} />
-        <Route path="exam-types" element={<ExaminationTypeManagement />} />
-        <Route path="categories" element={<ResourceCategoryManagement />} />
-        <Route path="users" element={<UserManagement />} />
-        <Route path="moderators" element={<ModeratorManagement />} />
-        <Route path="reports" element={<ReportsManagement />} />
-        <Route path="storage" element={<StorageManagement />} />
-        <Route path="settings" element={<WebsiteSettings />} />
-        <Route path="moderation-logs" element={<ModerationLogs />} />
-        <Route path="audit-logs" element={<AuditLogs />} />
+      {/* Admin portal: moderators and the owner */}
+      <Route element={<RequireStaff />}>
+        <Route path="admin" element={<AdminLayout />}>
+          <Route index element={<AdminDashboard />} />
+          <Route path="resources" element={<ResourceManagement />} />
+          <Route path="resources/new" element={<AddResource />} />
+          <Route path="resources/:resourceId/edit" element={<EditResource />} />
+          <Route path="resources/:resourceId" element={<ResourceDetails />} />
+          <Route path="submissions" element={<StudentSubmissions />} />
+          <Route path="submissions/:submissionId" element={<ModerationReview />} />
+          <Route path="universities" element={<UniversityManagement />} />
+          <Route path="faculties" element={<FacultyManagement />} />
+          <Route path="programs" element={<ProgramManagement />} />
+          <Route path="academic-periods" element={<AcademicPeriodManagement />} />
+          <Route path="subjects" element={<SubjectManagement />} />
+          <Route path="chapters" element={<ChapterManagement />} />
+          <Route path="exam-types" element={<ExaminationTypeManagement />} />
+          <Route path="categories" element={<ResourceCategoryManagement />} />
+          <Route path="users" element={<UserManagement />} />
+          <Route path="moderators" element={<ModeratorManagement />} />
+          <Route path="reports" element={<ReportsManagement />} />
+          <Route path="storage" element={<StorageManagement />} />
+          <Route path="settings" element={<WebsiteSettings />} />
+          <Route path="moderation-logs" element={<ModerationLogs />} />
+          <Route path="audit-logs" element={<AuditLogs />} />
+        </Route>
       </Route>
     </Routes>
   )

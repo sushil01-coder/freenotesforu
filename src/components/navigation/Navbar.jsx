@@ -4,7 +4,10 @@ import { Menu, Search, X } from 'lucide-react'
 import Button from '../common/Button'
 import Container from '../common/Container'
 import Logo from '../common/Logo'
+import AccountMenu from './AccountMenu'
 import { publicNav } from '../../config/navigation'
+import { useAuth } from '../../hooks/useAuth'
+import { useSignOut } from '../../hooks/useSignOut'
 import { useScrolled } from '../../hooks/useScrolled'
 import { useScrollLock } from '../../hooks/useScrollLock'
 import { cn } from '../../utils/cn'
@@ -25,6 +28,11 @@ const mobileLink = ({ isActive }) =>
 export default function Navbar() {
   const scrolled = useScrolled()
   const [open, setOpen] = useState(false)
+  const { status, isStaff } = useAuth()
+  const signOut = useSignOut()
+  const signedIn = status === 'signedIn'
+  // While the saved session is being checked, show neither "Log in" nor the account menu, so nothing flickers.
+  const checking = status === 'loading'
 
   useScrollLock(open)
 
@@ -37,6 +45,11 @@ export default function Navbar() {
   }, [open])
 
   const close = () => setOpen(false)
+
+  function handleSignOut() {
+    close()
+    signOut()
+  }
 
   return (
     <header
@@ -65,14 +78,17 @@ export default function Navbar() {
             <Search aria-hidden className="size-5" />
           </Link>
           {/* Wrapped in a div: hiding a Button through its own className would fight its built-in display class. */}
-          <div className="hidden items-center gap-2 sm:flex">
-            <Button to="/login" variant="ghost" size="sm">
-              Log in
-            </Button>
-            <Button to="/register" size="sm">
-              Sign up
-            </Button>
-          </div>
+          {signedIn && <AccountMenu />}
+          {!signedIn && !checking && (
+            <div className="hidden items-center gap-2 sm:flex">
+              <Button to="/login" variant="ghost" size="sm">
+                Log in
+              </Button>
+              <Button to="/register" size="sm">
+                Sign up
+              </Button>
+            </div>
+          )}
           <button
             type="button"
             onClick={() => setOpen((current) => !current)}
@@ -96,14 +112,24 @@ export default function Navbar() {
                 </NavLink>
               ))}
             </nav>
-            <div className="mt-4 grid grid-cols-2 gap-3 border-t border-line pt-4">
-              <Button to="/login" variant="secondary" onClick={close}>
-                Log in
-              </Button>
-              <Button to="/register" onClick={close}>
-                Sign up
-              </Button>
-            </div>
+            {signedIn && (
+              <div className="mt-4 grid grid-cols-2 gap-3 border-t border-line pt-4">
+                <Button to={isStaff ? '/admin' : '/student'} variant="secondary" onClick={close}>
+                  {isStaff ? 'Admin area' : 'My dashboard'}
+                </Button>
+                <Button onClick={handleSignOut}>Log out</Button>
+              </div>
+            )}
+            {!signedIn && !checking && (
+              <div className="mt-4 grid grid-cols-2 gap-3 border-t border-line pt-4">
+                <Button to="/login" variant="secondary" onClick={close}>
+                  Log in
+                </Button>
+                <Button to="/register" onClick={close}>
+                  Sign up
+                </Button>
+              </div>
+            )}
           </Container>
         </div>
       )}

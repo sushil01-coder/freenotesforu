@@ -9,7 +9,7 @@ export function clampPage(page, totalPages) {
 
 /**
  * Slices a list into one page.
- * Returns the same shape the real database query will return in Phase 3,
+ * Returns the same shape the real database query will return,
  * so pages never need to change when the data source does.
  */
 export function paginate(items, page = 1, pageSize = 12) {

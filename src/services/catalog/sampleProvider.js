@@ -1,9 +1,9 @@
 // The sample-data implementation of the catalog service.
 //
-// Phase 3 adds a Supabase version with THE SAME function names, inputs and outputs, and the pages never notice.
+// A Supabase version (added once real content can be entered, after the Phase 3 database exists) has THE SAME function names, inputs and outputs, and the pages will never notice.
 // All the "database work" (joining, filtering, sorting, paginating) lives here, never in React pages.
 //
-// SECURITY RULE (mirrors the database rule in Phase 3): the public site may only ever see resources whose
+// SECURITY RULE (mirrors the database rule in the Phase 3 migrations): the public site may only ever see resources whose
 // status is "published". Every resource query below starts from `publicResources`.
 import { sampleData } from '../../data/sample/index.js'
 import { paginate } from '../../utils/pagination.js'

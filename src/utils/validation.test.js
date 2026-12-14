@@ -6,6 +6,8 @@ import {
   validateForgotPasswordForm,
   validateLoginForm,
   validateNewPassword,
+  validatePasswordChangeForm,
+  validateProfileForm,
   validateRegisterForm,
 } from './validation.js'
 
@@ -69,4 +71,17 @@ test('contact form needs name, email, subject and a real message', () => {
     Object.keys(validateContactForm({ name: '', email: 'bad', subject: '', message: 'short' })).sort(),
     ['email', 'message', 'name', 'subject'],
   )
+})
+
+test('changing a password needs a valid new password typed twice', () => {
+  assert.deepEqual(validatePasswordChangeForm({ password: 'longenough1', confirmPassword: 'longenough1' }), {})
+  assert.deepEqual(Object.keys(validatePasswordChangeForm({ password: 'short', confirmPassword: 'short' })), ['password'])
+  assert.deepEqual(Object.keys(validatePasswordChangeForm({ password: 'longenough1', confirmPassword: 'different1' })), ['confirmPassword'])
+  assert.deepEqual(Object.keys(validatePasswordChangeForm({ password: 'longenough1', confirmPassword: '' })), ['confirmPassword'])
+})
+
+test('profile name is required and limited to 80 characters', () => {
+  assert.deepEqual(validateProfileForm({ displayName: 'Sushil Baniya' }), {})
+  assert.deepEqual(Object.keys(validateProfileForm({ displayName: '   ' })), ['displayName'])
+  assert.deepEqual(Object.keys(validateProfileForm({ displayName: 'x'.repeat(81) })), ['displayName'])
 })

@@ -1,10 +1,11 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
-import { ArrowUpRight, Info, Menu, User, X } from 'lucide-react'
+import { ArrowUpRight, Info, Menu, X } from 'lucide-react'
 import Badge from '../common/Badge'
 import Button from '../common/Button'
 import Logo from '../common/Logo'
 import PageLoader from '../common/PageLoader'
+import AccountMenu from './AccountMenu'
 import { useScrollLock } from '../../hooks/useScrollLock'
 import { cn } from '../../utils/cn'
 
@@ -118,13 +119,7 @@ export default function DashboardShell({ area, nav, notice }) {
             <Button to="/" variant="ghost" size="sm" rightIcon={ArrowUpRight}>
               View public site
             </Button>
-            <span
-              aria-hidden
-              className="grid size-9 place-items-center rounded-full bg-brand-100 text-primary"
-              title="Account menu arrives with authentication"
-            >
-              <User className="size-4.5" />
-            </span>
+            <AccountMenu />
           </div>
         </header>
 

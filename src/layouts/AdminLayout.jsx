@@ -7,7 +7,7 @@ export default function AdminLayout() {
     <DashboardShell
       area="Admin"
       nav={adminNav}
-      notice="Foundation preview: authentication and role checks arrive in Phase 3, so this area is not protected yet and shows no real data. Real authorization will be enforced by the database and backend, never by the frontend alone."
+      notice="Only moderators and the owner can open this area. What each account may actually do is enforced by the database, not by this page. The management screens are built in later phases and are still placeholders."
     />
   )
 }

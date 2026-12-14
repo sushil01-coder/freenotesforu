@@ -2,7 +2,7 @@
 // { fieldName: 'error message' }. An empty object means the form is valid.
 //
 // IMPORTANT: this is only a convenience for the visitor (instant feedback).
-// It is NOT security. Real sign-up rules are enforced by Supabase Auth in Phase 3.
+// It is NOT security. Real sign-up rules are enforced by Supabase Auth.
 
 export const PASSWORD_MIN_LENGTH = 8
 export const PASSWORD_MAX_LENGTH = 72 // the limit of the password hashing used by Supabase Auth
@@ -55,6 +55,23 @@ export function validateRegisterForm({ name, email, password, confirmPassword, a
 
 export function validateForgotPasswordForm({ email }) {
   return compact({ email: validateEmail(email) })
+}
+
+/** Choosing a new password (reset link or account settings). */
+export function validatePasswordChangeForm({ password, confirmPassword }) {
+  return compact({
+    password: validateNewPassword(password),
+    confirmPassword: !confirmPassword ? 'Type your new password again.' : confirmPassword !== password ? 'The passwords do not match.' : '',
+  })
+}
+
+export const DISPLAY_NAME_MAX_LENGTH = 80 // matches the database check on profiles.display_name
+
+export function validateProfileForm({ displayName }) {
+  const name = String(displayName ?? '').trim()
+  return compact({
+    displayName: !name ? 'Enter your name.' : name.length > DISPLAY_NAME_MAX_LENGTH ? `Use ${DISPLAY_NAME_MAX_LENGTH} characters or fewer.` : '',
+  })
 }
 
 export function validateContactForm({ name, email, subject, message }) {
